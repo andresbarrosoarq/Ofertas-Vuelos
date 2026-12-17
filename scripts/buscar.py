@@ -2,7 +2,7 @@
 
 Fuentes:
   - Ryanair: API pública de tarifas (services-api.ryanair.com/farfnd).
-  - Vueling: Google Flights (vía fast-flights), porque vueling.com bloquea
+  - Vueling: Google Flights (vía la librería fli), porque vueling.com bloquea
     las peticiones automáticas.
 
 Escribe site/vuelos.json, que es lo que muestra la app.
@@ -11,7 +11,6 @@ Escribe site/vuelos.json, que es lo que muestra la app.
 import json
 import os
 import random
-import re
 import sys
 import time
 import urllib.parse
@@ -90,75 +89,53 @@ def ryanair(origen, destino, dia, hora_desde):
 
 # ---------------------------------------------------------- Google Flights
 
-class Verificacion(Exception):
-    """Google ha respondido con su página anti-robots en vez de los vuelos."""
-
-
-def _hora(v):
-    # Google omite los ceros: [8] son las 08:00 y [None, 31] las 00:31.
-    v = list(v or []) + [None, None]
-    return "%02d:%02d" % (v[0] or 0, v[1] or 0)
-
-
-def leer_google(html, origen, destino, dia):
-    """Saca los vuelos directos del bloque de datos `ds:1` de la página de Google Flights.
-
-    Lo leemos nosotros porque el lector de fast-flights se rompió cuando Google
-    cambió el formato (diciembre de 2026).
-    """
-    m = re.search(r'<script[^>]*class="ds:1"[^>]*>(.*?)</script>', html, re.S)
-    if not m:
-        if "<title>Verifying" in html or "unusual traffic" in html:
-            raise Verificacion("Google pidió verificación anti-robots")
-        raise ValueError("la página de Google no trae datos de vuelos")
-    js = m.group(1)
-    # AF_initDataCallback({key: 'ds:1', hash: '…', data:[…], sideChannel: {}});
-    payload = json.loads(js.split("data:", 1)[1].rsplit(",", 1)[0])
-    vuelos, vistos = [], set()
-    for bloque in (payload[2], payload[3]):  # «mejores vuelos» y «otros vuelos»
-        for res in ((bloque or [None])[0] or []):
-            try:
-                info, precio = res[0], res[1][0][1]
-                tramos = info[2]
-            except (IndexError, TypeError):
-                continue
-            if not precio or len(tramos) != 1:
-                continue  # sin precio o con escala
-            t = tramos[0]
-            if t[3] != origen or t[6] != destino or tuple(t[20] or ()) != (dia.year, dia.month, dia.day):
-                continue
-            numero = t[22] or []
-            clave = (info[0], _hora(t[8]))
-            if clave in vistos:
-                continue
-            vistos.add(clave)
-            vuelos.append({
-                "aerolinea": (info[1] or [""])[0],
-                "vuelo": f"{numero[0]}{numero[1]}" if len(numero) > 1 and numero[1] else "",
-                "origen": origen,
-                "destino": destino,
-                "fecha": dia.isoformat(),
-                "salida": _hora(t[8]),
-                "llegada": _hora(t[10]),
-                "precio": float(precio),
-                "fuente": "Google Flights",
-                "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=" + urllib.parse.quote(
-                    f"vuelos de {origen} a {destino} el {dia.isoformat()} solo ida"),
-            })
-    return vuelos
-
-
 def google(origen, destino, dia):
-    """Vuelos directos de `dia` según Google Flights (incluye Vueling)."""
-    from fast_flights import FlightQuery, Passengers, create_query
-    from fast_flights.fetcher import fetch_flights_html
+    """Vuelos directos de `dia` según Google Flights (incluye Vueling).
 
-    q = create_query(
-        flights=[FlightQuery(date=dia.isoformat(), from_airport=origen, to_airport=destino)],
-        seat="economy", trip="one-way", passengers=Passengers(adults=1),
-        language="es", currency="EUR",
+    Usa `fli`, que pide los resultados al servicio interno de Google Flights
+    (GetShoppingResults): desde diciembre de 2026 la página ya no los trae.
+    """
+    from fli.models import (Airport, FlightSearchFilters, FlightSegment, MaxStops,
+                            PassengerInfo, SeatType)
+    from fli.search import SearchFlights
+
+    filtros = FlightSearchFilters(
+        passenger_info=PassengerInfo(adults=1),
+        flight_segments=[FlightSegment(
+            departure_airport=[[Airport[origen], 0]],
+            arrival_airport=[[Airport[destino], 0]],
+            travel_date=dia.isoformat(),
+        )],
+        stops=MaxStops.NON_STOP,
+        seat_type=SeatType.ECONOMY,
     )
-    return leer_google(fetch_flights_html(q), origen, destino, dia)
+    resultados = SearchFlights().search(filtros, currency="EUR", language="es", country="ES") or []
+    vuelos, vistos = [], set()
+    for r in resultados:
+        if isinstance(r, tuple) or r.price is None or len(r.legs) != 1:
+            continue
+        t = r.legs[0]
+        if t.departure_airport.name != origen or t.arrival_airport.name != destino \
+                or t.departure_datetime.date() != dia:
+            continue
+        salida = t.departure_datetime.strftime("%H:%M")
+        if (t.airline.name, salida) in vistos:
+            continue
+        vistos.add((t.airline.name, salida))
+        vuelos.append({
+            "aerolinea": t.airline.value,
+            "vuelo": f"{t.airline.name}{t.flight_number}" if t.flight_number else "",
+            "origen": origen,
+            "destino": destino,
+            "fecha": dia.isoformat(),
+            "salida": salida,
+            "llegada": t.arrival_datetime.strftime("%H:%M"),
+            "precio": float(r.price),
+            "fuente": "Google Flights",
+            "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=" + urllib.parse.quote(
+                f"vuelos de {origen} a {destino} el {dia.isoformat()} solo ida"),
+        })
+    return vuelos
 
 
 # --------------------------------------------------------------- búsqueda
@@ -171,8 +148,7 @@ def con_reintentos(fn, *args, intentos=4):
             if i == intentos - 1:
                 raise
             print(f"  reintento {fn.__name__}{args}: {e}", file=sys.stderr)
-            # La verificación de Google suele pasar si se espera un poco.
-            time.sleep((10 if isinstance(e, Verificacion) else 3) * (i + 1) + random.uniform(0, 3))
+            time.sleep(5 * (i + 1) + random.uniform(0, 3))
 
 
 def main():
