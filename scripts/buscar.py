@@ -10,6 +10,8 @@ Escribe site/vuelos.json, que es lo que muestra la app.
 
 import json
 import os
+import random
+import re
 import sys
 import time
 import urllib.parse
@@ -88,46 +90,80 @@ def ryanair(origen, destino, dia, hora_desde):
 
 # ---------------------------------------------------------- Google Flights
 
+class Verificacion(Exception):
+    """Google ha respondido con su página anti-robots en vez de los vuelos."""
+
+
+def _hora(v):
+    # Google omite los ceros: [8] son las 08:00 y [None, 31] las 00:31.
+    v = list(v or []) + [None, None]
+    return "%02d:%02d" % (v[0] or 0, v[1] or 0)
+
+
+def leer_google(html, origen, destino, dia):
+    """Saca los vuelos directos del bloque de datos `ds:1` de la página de Google Flights.
+
+    Lo leemos nosotros porque el lector de fast-flights se rompió cuando Google
+    cambió el formato (diciembre de 2026).
+    """
+    m = re.search(r'<script[^>]*class="ds:1"[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        if "<title>Verifying" in html or "unusual traffic" in html:
+            raise Verificacion("Google pidió verificación anti-robots")
+        raise ValueError("la página de Google no trae datos de vuelos")
+    js = m.group(1)
+    # AF_initDataCallback({key: 'ds:1', hash: '…', data:[…], sideChannel: {}});
+    payload = json.loads(js.split("data:", 1)[1].rsplit(",", 1)[0])
+    vuelos, vistos = [], set()
+    for bloque in (payload[2], payload[3]):  # «mejores vuelos» y «otros vuelos»
+        for res in ((bloque or [None])[0] or []):
+            try:
+                info, precio = res[0], res[1][0][1]
+                tramos = info[2]
+            except (IndexError, TypeError):
+                continue
+            if not precio or len(tramos) != 1:
+                continue  # sin precio o con escala
+            t = tramos[0]
+            if t[3] != origen or t[6] != destino or tuple(t[20] or ()) != (dia.year, dia.month, dia.day):
+                continue
+            numero = t[22] or []
+            clave = (info[0], _hora(t[8]))
+            if clave in vistos:
+                continue
+            vistos.add(clave)
+            vuelos.append({
+                "aerolinea": (info[1] or [""])[0],
+                "vuelo": f"{numero[0]}{numero[1]}" if len(numero) > 1 and numero[1] else "",
+                "origen": origen,
+                "destino": destino,
+                "fecha": dia.isoformat(),
+                "salida": _hora(t[8]),
+                "llegada": _hora(t[10]),
+                "precio": float(precio),
+                "fuente": "Google Flights",
+                "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=" + urllib.parse.quote(
+                    f"vuelos de {origen} a {destino} el {dia.isoformat()} solo ida"),
+            })
+    return vuelos
+
+
 def google(origen, destino, dia):
     """Vuelos directos de `dia` según Google Flights (incluye Vueling)."""
-    from fast_flights import FlightQuery, Passengers, create_query, get_flights
+    from fast_flights import FlightQuery, Passengers, create_query
+    from fast_flights.fetcher import fetch_flights_html
 
     q = create_query(
         flights=[FlightQuery(date=dia.isoformat(), from_airport=origen, to_airport=destino)],
         seat="economy", trip="one-way", passengers=Passengers(adults=1),
         language="es", currency="EUR",
     )
-    vuelos = []
-    for f in get_flights(q):
-        tramos = getattr(f, "flights", []) or []
-        if len(tramos) != 1 or not getattr(f, "price", None):
-            continue  # solo vuelos directos
-        t = tramos[0]
-        if t.from_airport.code != origen or t.to_airport.code != destino:
-            continue
-        aerolinea = (f.airlines or [""])[0]
-        dep, arr = t.departure, t.arrival
-        if tuple(dep.date) != (dia.year, dia.month, dia.day):
-            continue
-        vuelos.append({
-            "aerolinea": aerolinea,
-            "vuelo": "",  # Google no da el número de vuelo
-            "origen": origen,
-            "destino": destino,
-            "fecha": dia.isoformat(),
-            "salida": "%02d:%02d" % tuple(dep.time),
-            "llegada": "%02d:%02d" % tuple(arr.time),
-            "precio": float(f.price),
-            "fuente": "Google Flights",
-            "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=" + urllib.parse.quote(
-                f"vuelos de {origen} a {destino} el {dia.isoformat()} solo ida"),
-        })
-    return vuelos
+    return leer_google(fetch_flights_html(q), origen, destino, dia)
 
 
 # --------------------------------------------------------------- búsqueda
 
-def con_reintentos(fn, *args, intentos=3):
+def con_reintentos(fn, *args, intentos=4):
     for i in range(intentos):
         try:
             return fn(*args)
@@ -135,7 +171,8 @@ def con_reintentos(fn, *args, intentos=3):
             if i == intentos - 1:
                 raise
             print(f"  reintento {fn.__name__}{args}: {e}", file=sys.stderr)
-            time.sleep(3 * (i + 1))
+            # La verificación de Google suele pasar si se espera un poco.
+            time.sleep((10 if isinstance(e, Verificacion) else 3) * (i + 1) + random.uniform(0, 3))
 
 
 def main():
@@ -161,6 +198,19 @@ def main():
             consultas.add((a, b, ida, h_ida))
             consultas.add((b, a, vta, h_vta))
 
+    # Vuelos de la búsqueda anterior: si una consulta falla, se reutilizan los de esa fecha.
+    try:
+        previo = json.loads(SALIDA.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previo = {}
+
+    def anteriores(fuente, origen, destino, dia):
+        res = []
+        for v in previo.get("vuelos", []):
+            if v.get("fuente") == fuente and (v["origen"], v["destino"], v["fecha"]) == (origen, destino, dia.isoformat()):
+                res.append({**v, "precioDe": v.get("precioDe") or previo.get("generado")})
+        return res
+
     vuelos, errores = [], []
     fuentes = {"Ryanair": {"consultas": 0, "fallos": 0}, "Google Flights": {"consultas": 0, "fallos": 0}}
     for origen, destino, dia, hora in sorted(consultas, key=lambda c: (c[2], c[0])):
@@ -172,6 +222,7 @@ def main():
             except Exception as e:  # noqa: BLE001
                 fuentes["Ryanair"]["fallos"] += 1
                 errores.append(f"Ryanair {origen}-{destino} {dia}: {e}")
+                vuelos += anteriores("ryanair.com", origen, destino, dia)
         if aerolineas - {"ryanair"}:
             fuentes["Google Flights"]["consultas"] += 1
             try:
@@ -182,8 +233,11 @@ def main():
             except Exception as e:  # noqa: BLE001
                 fuentes["Google Flights"]["fallos"] += 1
                 errores.append(f"Google Flights {origen}-{destino} {dia}: {e}")
-            time.sleep(1.5)
+                vuelos += [v for v in anteriores("Google Flights", origen, destino, dia)
+                           if v["aerolinea"].lower() in aerolineas and hhmm(v["salida"]) >= hhmm(hora)]
+            time.sleep(random.uniform(2, 4))
 
+    por_persona = [dict(v) for v in vuelos]
     for v in vuelos:
         v["precio"] = round(v["precio"] * adultos, 2)
 
@@ -216,7 +270,12 @@ def main():
         "fuentes": fuentes,
         "errores": errores[:30],
         "ofertas": ofertas,
+        "vuelos": por_persona,
     }
+    if not ofertas and previo.get("ofertas") and previo.get("config") == cfg:
+        # Mejor seguir enseñando los últimos precios buenos que una app vacía.
+        print("Sin combinaciones esta vez: se conservan los resultados anteriores.")
+        sys.exit(1)
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps(resultado, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n{len(vuelos)} vuelos, {len(ofertas)} combinaciones, {len(errores)} errores")
