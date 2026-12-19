@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19T05:27:50+00:00",
+ "generado": "2026-12-19T12:27:30+00:00",
  "config": {
   "aeropuertos": [
    "AGP",
@@ -29,40 +29,40 @@
   },
   "Google Flights": {
    "consultas": 52,
-   "fallos": 42
+   "fallos": 50
   }
  },
  "errores": [
   "Google Flights AGP-BCN 2026-12-25: list index out of range",
-  "Google Flights BCN-AGP 2026-12-25: list index out of range",
-  "Google Flights BCN-AGP 2026-12-27: 'NoneType' object has no attribute 'text'",
+  "Google Flights BCN-AGP 2026-12-25: no flights found; received error",
+  "Google Flights AGP-BCN 2026-12-27: no flights found; received error",
+  "Google Flights BCN-AGP 2026-12-27: list index out of range",
   "Google Flights AGP-BCN 2027-01-01: list index out of range",
-  "Google Flights BCN-AGP 2027-01-01: 'NoneType' object has no attribute 'text'",
+  "Google Flights BCN-AGP 2027-01-01: list index out of range",
   "Google Flights AGP-BCN 2027-01-03: list index out of range",
   "Google Flights BCN-AGP 2027-01-03: list index out of range",
   "Google Flights AGP-BCN 2027-01-08: 'NoneType' object has no attribute 'text'",
-  "Google Flights BCN-AGP 2027-01-08: 'NoneType' object has no attribute 'text'",
+  "Google Flights BCN-AGP 2027-01-08: list index out of range",
   "Google Flights AGP-BCN 2027-01-10: list index out of range",
   "Google Flights BCN-AGP 2027-01-10: list index out of range",
-  "Google Flights AGP-BCN 2027-01-15: list index out of range",
   "Google Flights BCN-AGP 2027-01-15: list index out of range",
-  "Google Flights AGP-BCN 2027-01-17: no flights found; received error",
-  "Google Flights BCN-AGP 2027-01-17: list index out of range",
+  "Google Flights AGP-BCN 2027-01-17: list index out of range",
+  "Google Flights BCN-AGP 2027-01-17: 'NoneType' object has no attribute 'text'",
+  "Google Flights AGP-BCN 2027-01-22: list index out of range",
   "Google Flights BCN-AGP 2027-01-22: list index out of range",
-  "Google Flights AGP-BCN 2027-01-24: 'NoneType' object has no attribute 'text'",
-  "Google Flights BCN-AGP 2027-01-24: no flights found; received error",
-  "Google Flights AGP-BCN 2027-01-29: 'NoneType' object has no attribute 'text'",
-  "Google Flights BCN-AGP 2027-01-29: no flights found; received error",
-  "Google Flights AGP-BCN 2027-01-31: 'NoneType' object has no attribute 'text'",
-  "Google Flights BCN-AGP 2027-01-31: list index out of range",
-  "Google Flights AGP-BCN 2027-02-05: 'NoneType' object has no attribute 'text'",
-  "Google Flights BCN-AGP 2027-02-05: 'NoneType' object has no attribute 'text'",
-  "Google Flights AGP-BCN 2027-02-07: 'NoneType' object has no attribute 'text'",
-  "Google Flights BCN-AGP 2027-02-14: no flights found; received error",
-  "Google Flights BCN-AGP 2027-02-19: list index out of range",
-  "Google Flights BCN-AGP 2027-02-21: 'NoneType' object has no attribute 'text'",
-  "Google Flights AGP-BCN 2027-02-26: no flights found; received error",
-  "Google Flights BCN-AGP 2027-02-26: list index out of range"
+  "Google Flights AGP-BCN 2027-01-24: list index out of range",
+  "Google Flights BCN-AGP 2027-01-24: list index out of range",
+  "Google Flights AGP-BCN 2027-01-29: list index out of range",
+  "Google Flights BCN-AGP 2027-01-29: 'NoneType' object has no attribute 'text'",
+  "Google Flights AGP-BCN 2027-01-31: list index out of range",
+  "Google Flights BCN-AGP 2027-01-31: 'NoneType' object has no attribute 'text'",
+  "Google Flights AGP-BCN 2027-02-05: list index out of range",
+  "Google Flights BCN-AGP 2027-02-05: list index out of range",
+  "Google Flights AGP-BCN 2027-02-07: list index out of range",
+  "Google Flights BCN-AGP 2027-02-07: list index out of range",
+  "Google Flights AGP-BCN 2027-02-12: list index out of range",
+  "Google Flights BCN-AGP 2027-02-12: list index out of range",
+  "Google Flights AGP-BCN 2027-02-14: list index out of range"
  ],
  "ofertas": [
   {
@@ -85,12 +85,12 @@
    },
    "vuelta": {
     "aerolinea": "Ryanair",
-    "vuelo": "FR483",
+    "vuelo": "FR3080",
     "origen": "BCN",
     "destino": "AGP",
     "fecha": "2027-02-21",
-    "salida": "09:55",
-    "llegada": "11:40",
+    "salida": "21:20",
+    "llegada": "23:05",
     "precio": 31.45,
     "fuente": "ryanair.com",
     "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-21&isReturn=false&originIata=BCN&destinationIata=AGP"
@@ -112,137 +112,34 @@
    "alternativasVuelta": []
   },
   {
-   "origen": "BCN",
-   "destino": "AGP",
-   "fechaIda": "2027-02-12",
-   "fechaVuelta": "2027-02-14",
-   "total": 103.77,
-   "ida": {
-    "aerolinea": "Vueling",
-    "vuelo": "",
-    "origen": "BCN",
-    "destino": "AGP",
-    "fecha": "2027-02-12",
-    "salida": "18:05",
-    "llegada": "19:45",
-    "precio": 77.0,
-    "fuente": "Google Flights",
-    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-02-12%20solo%20ida"
-   },
-   "vuelta": {
-    "aerolinea": "Ryanair",
-    "vuelo": "FR3085",
-    "origen": "AGP",
-    "destino": "BCN",
-    "fecha": "2027-02-14",
-    "salida": "23:40",
-    "llegada": "01:15",
-    "precio": 26.77,
-    "fuente": "ryanair.com",
-    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-14&isReturn=false&originIata=AGP&destinationIata=BCN"
-   },
-   "alternativasIda": [],
-   "alternativasVuelta": [
-    {
-     "aerolinea": "Vueling",
-     "vuelo": "",
-     "origen": "AGP",
-     "destino": "BCN",
-     "fecha": "2027-02-14",
-     "salida": "12:15",
-     "llegada": "13:55",
-     "precio": 65.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-02-14%20solo%20ida"
-    },
-    {
-     "aerolinea": "Vueling",
-     "vuelo": "",
-     "origen": "AGP",
-     "destino": "BCN",
-     "fecha": "2027-02-14",
-     "salida": "15:10",
-     "llegada": "16:45",
-     "precio": 65.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-02-14%20solo%20ida"
-    },
-    {
-     "aerolinea": "Vueling",
-     "vuelo": "",
-     "origen": "AGP",
-     "destino": "BCN",
-     "fecha": "2027-02-14",
-     "salida": "17:50",
-     "llegada": "19:25",
-     "precio": 70.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-02-14%20solo%20ida"
-    }
-   ]
-  },
-  {
    "origen": "AGP",
    "destino": "BCN",
-   "fechaIda": "2027-02-12",
-   "fechaVuelta": "2027-02-14",
-   "total": 113.45,
+   "fechaIda": "2027-01-15",
+   "fechaVuelta": "2027-01-17",
+   "total": 143.99,
    "ida": {
     "aerolinea": "Vueling",
     "vuelo": "",
     "origen": "AGP",
     "destino": "BCN",
-    "fecha": "2027-02-12",
+    "fecha": "2027-01-15",
     "salida": "17:50",
     "llegada": "19:25",
-    "precio": 82.0,
+    "precio": 123.0,
     "fuente": "Google Flights",
-    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-02-12%20solo%20ida"
+    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-15%20solo%20ida"
    },
    "vuelta": {
     "aerolinea": "Ryanair",
     "vuelo": "FR483",
     "origen": "BCN",
     "destino": "AGP",
-    "fecha": "2027-02-14",
+    "fecha": "2027-01-17",
     "salida": "09:55",
     "llegada": "11:40",
-    "precio": 31.45,
+    "precio": 20.99,
     "fuente": "ryanair.com",
-    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-14&isReturn=false&originIata=BCN&destinationIata=AGP"
-   },
-   "alternativasIda": [],
-   "alternativasVuelta": []
-  },
-  {
-   "origen": "AGP",
-   "destino": "BCN",
-   "fechaIda": "2027-01-22",
-   "fechaVuelta": "2027-01-24",
-   "total": 190.75,
-   "ida": {
-    "aerolinea": "Vueling",
-    "vuelo": "",
-    "origen": "AGP",
-    "destino": "BCN",
-    "fecha": "2027-01-22",
-    "salida": "17:50",
-    "llegada": "19:25",
-    "precio": 134.0,
-    "fuente": "Google Flights",
-    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-22%20solo%20ida"
-   },
-   "vuelta": {
-    "aerolinea": "Ryanair",
-    "vuelo": "FR483",
-    "origen": "BCN",
-    "destino": "AGP",
-    "fecha": "2027-01-24",
-    "salida": "09:55",
-    "llegada": "11:40",
-    "precio": 56.75,
-    "fuente": "ryanair.com",
-    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-24&isReturn=false&originIata=BCN&destinationIata=AGP"
+    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-17&isReturn=false&originIata=BCN&destinationIata=AGP"
    },
    "alternativasIda": [],
    "alternativasVuelta": []
