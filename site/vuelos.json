@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-23T14:04:05+00:00",
+ "generado": "2026-12-23T23:11:42+00:00",
  "config": {
   "aeropuertos": [
    "AGP",
@@ -16,8 +16,8 @@
   "meses": 3,
   "adultos": 1
  },
- "desde": "2026-12-23",
- "hasta": "2027-03-23",
+ "desde": "2026-12-24",
+ "hasta": "2027-03-24",
  "nombres": {
   "AGP": "Málaga",
   "BCN": "Barcelona"
@@ -34,20 +34,20 @@
  },
  "errores": [
   "Google Flights AGP-BCN 2026-12-25: list index out of range",
-  "Google Flights BCN-AGP 2026-12-25: list index out of range",
+  "Google Flights BCN-AGP 2026-12-25: 'NoneType' object has no attribute 'text'",
   "Google Flights AGP-BCN 2026-12-27: list index out of range",
   "Google Flights BCN-AGP 2026-12-27: list index out of range",
-  "Google Flights AGP-BCN 2027-01-01: list index out of range",
+  "Google Flights AGP-BCN 2027-01-01: no flights found; received error",
   "Google Flights BCN-AGP 2027-01-01: list index out of range",
   "Google Flights AGP-BCN 2027-01-03: list index out of range",
   "Google Flights BCN-AGP 2027-01-03: list index out of range",
-  "Google Flights AGP-BCN 2027-01-08: 'NoneType' object has no attribute 'text'",
+  "Google Flights AGP-BCN 2027-01-08: list index out of range",
   "Google Flights BCN-AGP 2027-01-08: list index out of range",
-  "Google Flights AGP-BCN 2027-01-10: list index out of range",
+  "Google Flights AGP-BCN 2027-01-10: 'NoneType' object has no attribute 'text'",
   "Google Flights BCN-AGP 2027-01-10: list index out of range",
-  "Google Flights AGP-BCN 2027-01-15: list index out of range",
+  "Google Flights AGP-BCN 2027-01-15: 'NoneType' object has no attribute 'text'",
   "Google Flights BCN-AGP 2027-01-15: list index out of range",
-  "Google Flights AGP-BCN 2027-01-17: 'NoneType' object has no attribute 'text'",
+  "Google Flights AGP-BCN 2027-01-17: list index out of range",
   "Google Flights BCN-AGP 2027-01-17: list index out of range",
   "Google Flights AGP-BCN 2027-01-22: list index out of range",
   "Google Flights BCN-AGP 2027-01-22: list index out of range",
@@ -57,8 +57,8 @@
   "Google Flights BCN-AGP 2027-01-29: list index out of range",
   "Google Flights AGP-BCN 2027-01-31: list index out of range",
   "Google Flights BCN-AGP 2027-01-31: list index out of range",
-  "Google Flights AGP-BCN 2027-02-05: list index out of range",
-  "Google Flights BCN-AGP 2027-02-05: list index out of range",
+  "Google Flights AGP-BCN 2027-02-05: 'NoneType' object has no attribute 'text'",
+  "Google Flights BCN-AGP 2027-02-05: 'NoneType' object has no attribute 'text'",
   "Google Flights AGP-BCN 2027-02-07: list index out of range",
   "Google Flights BCN-AGP 2027-02-07: list index out of range",
   "Google Flights AGP-BCN 2027-02-12: list index out of range",
