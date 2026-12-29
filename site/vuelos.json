@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T22:40:28+00:00",
+ "generado": "2026-12-29T07:22:20+00:00",
  "config": {
   "aeropuertos": [
    "AGP",
@@ -16,8 +16,8 @@
   "meses": 3,
   "adultos": 1
  },
- "desde": "2026-12-28",
- "hasta": "2027-03-28",
+ "desde": "2026-12-29",
+ "hasta": "2027-03-29",
  "nombres": {
   "AGP": "Málaga",
   "BCN": "Barcelona"
@@ -462,7 +462,7 @@
    "destino": "BCN",
    "fechaIda": "2027-02-05",
    "fechaVuelta": "2027-02-07",
-   "total": 74.45,
+   "total": 72.0,
    "ida": {
     "aerolinea": "Vueling",
     "vuelo": "VY1561",
@@ -476,16 +476,16 @@
     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-02-05%20solo%20ida"
    },
    "vuelta": {
-    "aerolinea": "Ryanair",
-    "vuelo": "FR483",
+    "aerolinea": "Vueling",
+    "vuelo": "VY1540",
     "origen": "BCN",
     "destino": "AGP",
     "fecha": "2027-02-07",
-    "salida": "09:55",
-    "llegada": "11:40",
-    "precio": 31.45,
-    "fuente": "ryanair.com",
-    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-07&isReturn=false&originIata=BCN&destinationIata=AGP"
+    "salida": "09:00",
+    "llegada": "10:40",
+    "precio": 29.0,
+    "fuente": "Google Flights",
+    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-02-07%20solo%20ida"
    },
    "alternativasIda": [
     {
@@ -503,16 +503,16 @@
    ],
    "alternativasVuelta": [
     {
-     "aerolinea": "Vueling",
-     "vuelo": "VY1540",
+     "aerolinea": "Ryanair",
+     "vuelo": "FR483",
      "origen": "BCN",
      "destino": "AGP",
      "fecha": "2027-02-07",
-     "salida": "09:00",
-     "llegada": "10:40",
-     "precio": 33.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-02-07%20solo%20ida"
+     "salida": "09:55",
+     "llegada": "11:40",
+     "precio": 31.45,
+     "fuente": "ryanair.com",
+     "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-07&isReturn=false&originIata=BCN&destinationIata=AGP"
     },
     {
      "aerolinea": "Vueling",
@@ -1180,6 +1180,94 @@
    ]
   },
   {
+   "origen": "AGP",
+   "destino": "BCN",
+   "fechaIda": "2027-01-01",
+   "fechaVuelta": "2027-01-03",
+   "total": 127.55,
+   "ida": {
+    "aerolinea": "Vueling",
+    "vuelo": "VY1561",
+    "origen": "AGP",
+    "destino": "BCN",
+    "fecha": "2027-01-01",
+    "salida": "23:45",
+    "llegada": "01:20",
+    "precio": 84.0,
+    "fuente": "Google Flights",
+    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-01%20solo%20ida",
+    "precioDe": "2026-12-25T06:17:08+00:00"
+   },
+   "vuelta": {
+    "aerolinea": "Ryanair",
+    "vuelo": "FR3080",
+    "origen": "BCN",
+    "destino": "AGP",
+    "fecha": "2027-01-03",
+    "salida": "21:20",
+    "llegada": "23:05",
+    "precio": 43.55,
+    "fuente": "ryanair.com",
+    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-03&isReturn=false&originIata=BCN&destinationIata=AGP"
+   },
+   "alternativasIda": [
+    {
+     "aerolinea": "Vueling",
+     "vuelo": "VY1557",
+     "origen": "AGP",
+     "destino": "BCN",
+     "fecha": "2027-01-01",
+     "salida": "17:50",
+     "llegada": "19:25",
+     "precio": 90.0,
+     "fuente": "Google Flights",
+     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-01%20solo%20ida",
+     "precioDe": "2026-12-25T06:17:08+00:00"
+    }
+   ],
+   "alternativasVuelta": [
+    {
+     "aerolinea": "Vueling",
+     "vuelo": "VY1540",
+     "origen": "BCN",
+     "destino": "AGP",
+     "fecha": "2027-01-03",
+     "salida": "09:00",
+     "llegada": "10:40",
+     "precio": 62.0,
+     "fuente": "Google Flights",
+     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-03%20solo%20ida",
+     "precioDe": "2026-12-25T23:06:57+00:00"
+    },
+    {
+     "aerolinea": "Vueling",
+     "vuelo": "VY1558",
+     "origen": "BCN",
+     "destino": "AGP",
+     "fecha": "2027-01-03",
+     "salida": "16:30",
+     "llegada": "18:10",
+     "precio": 62.0,
+     "fuente": "Google Flights",
+     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-03%20solo%20ida",
+     "precioDe": "2026-12-25T23:06:57+00:00"
+    },
+    {
+     "aerolinea": "Vueling",
+     "vuelo": "VY1546",
+     "origen": "BCN",
+     "destino": "AGP",
+     "fecha": "2027-01-03",
+     "salida": "12:50",
+     "llegada": "14:30",
+     "precio": 67.0,
+     "fuente": "Google Flights",
+     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-03%20solo%20ida",
+     "precioDe": "2026-12-25T23:06:57+00:00"
+    }
+   ]
+  },
+  {
    "origen": "BCN",
    "destino": "AGP",
    "fechaIda": "2027-03-19",
@@ -1301,7 +1389,7 @@
      "fecha": "2027-02-26",
      "salida": "18:05",
      "llegada": "19:45",
-     "precio": 128.0,
+     "precio": 119.0,
      "fuente": "Google Flights",
      "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-02-26%20solo%20ida"
     }
@@ -1425,94 +1513,6 @@
      "precio": 89.0,
      "fuente": "Google Flights",
      "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-03-14%20solo%20ida"
-    }
-   ]
-  },
-  {
-   "origen": "AGP",
-   "destino": "BCN",
-   "fechaIda": "2027-01-01",
-   "fechaVuelta": "2027-01-03",
-   "total": 140.75,
-   "ida": {
-    "aerolinea": "Vueling",
-    "vuelo": "VY1561",
-    "origen": "AGP",
-    "destino": "BCN",
-    "fecha": "2027-01-01",
-    "salida": "23:45",
-    "llegada": "01:20",
-    "precio": 84.0,
-    "fuente": "Google Flights",
-    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-01%20solo%20ida",
-    "precioDe": "2026-12-25T06:17:08+00:00"
-   },
-   "vuelta": {
-    "aerolinea": "Ryanair",
-    "vuelo": "FR3080",
-    "origen": "BCN",
-    "destino": "AGP",
-    "fecha": "2027-01-03",
-    "salida": "21:20",
-    "llegada": "23:05",
-    "precio": 56.75,
-    "fuente": "ryanair.com",
-    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-03&isReturn=false&originIata=BCN&destinationIata=AGP"
-   },
-   "alternativasIda": [
-    {
-     "aerolinea": "Vueling",
-     "vuelo": "VY1557",
-     "origen": "AGP",
-     "destino": "BCN",
-     "fecha": "2027-01-01",
-     "salida": "17:50",
-     "llegada": "19:25",
-     "precio": 90.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-01%20solo%20ida",
-     "precioDe": "2026-12-25T06:17:08+00:00"
-    }
-   ],
-   "alternativasVuelta": [
-    {
-     "aerolinea": "Vueling",
-     "vuelo": "VY1540",
-     "origen": "BCN",
-     "destino": "AGP",
-     "fecha": "2027-01-03",
-     "salida": "09:00",
-     "llegada": "10:40",
-     "precio": 62.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-03%20solo%20ida",
-     "precioDe": "2026-12-25T23:06:57+00:00"
-    },
-    {
-     "aerolinea": "Vueling",
-     "vuelo": "VY1558",
-     "origen": "BCN",
-     "destino": "AGP",
-     "fecha": "2027-01-03",
-     "salida": "16:30",
-     "llegada": "18:10",
-     "precio": 62.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-03%20solo%20ida",
-     "precioDe": "2026-12-25T23:06:57+00:00"
-    },
-    {
-     "aerolinea": "Vueling",
-     "vuelo": "VY1546",
-     "origen": "BCN",
-     "destino": "AGP",
-     "fecha": "2027-01-03",
-     "salida": "12:50",
-     "llegada": "14:30",
-     "precio": 67.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-03%20solo%20ida",
-     "precioDe": "2026-12-25T23:06:57+00:00"
     }
    ]
   },
@@ -1745,6 +1745,76 @@
    ]
   },
   {
+   "origen": "AGP",
+   "destino": "BCN",
+   "fechaIda": "2027-01-22",
+   "fechaVuelta": "2027-01-24",
+   "total": 154.15,
+   "ida": {
+    "aerolinea": "Vueling",
+    "vuelo": "VY1557",
+    "origen": "AGP",
+    "destino": "BCN",
+    "fecha": "2027-01-22",
+    "salida": "17:50",
+    "llegada": "19:25",
+    "precio": 104.0,
+    "fuente": "Google Flights",
+    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-22%20solo%20ida"
+   },
+   "vuelta": {
+    "aerolinea": "Ryanair",
+    "vuelo": "FR483",
+    "origen": "BCN",
+    "destino": "AGP",
+    "fecha": "2027-01-24",
+    "salida": "09:55",
+    "llegada": "11:40",
+    "precio": 50.15,
+    "fuente": "ryanair.com",
+    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-24&isReturn=false&originIata=BCN&destinationIata=AGP"
+   },
+   "alternativasIda": [],
+   "alternativasVuelta": [
+    {
+     "aerolinea": "Vueling",
+     "vuelo": "VY1548",
+     "origen": "BCN",
+     "destino": "AGP",
+     "fecha": "2027-01-24",
+     "salida": "10:05",
+     "llegada": "11:45",
+     "precio": 53.0,
+     "fuente": "Google Flights",
+     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-24%20solo%20ida"
+    },
+    {
+     "aerolinea": "Vueling",
+     "vuelo": "VY1546",
+     "origen": "BCN",
+     "destino": "AGP",
+     "fecha": "2027-01-24",
+     "salida": "12:50",
+     "llegada": "14:30",
+     "precio": 57.0,
+     "fuente": "Google Flights",
+     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-24%20solo%20ida"
+    },
+    {
+     "aerolinea": "Vueling",
+     "vuelo": "VY1558",
+     "origen": "BCN",
+     "destino": "AGP",
+     "fecha": "2027-01-24",
+     "salida": "16:25",
+     "llegada": "18:05",
+     "precio": 77.0,
+     "fuente": "Google Flights",
+     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-24%20solo%20ida"
+    }
+   ]
+  },
+  {
    "origen": "BCN",
    "destino": "AGP",
    "fechaIda": "2027-01-29",
@@ -1802,85 +1872,15 @@
     },
     {
      "aerolinea": "Vueling",
-     "vuelo": "VY1557",
+     "vuelo": "VY1549",
      "origen": "AGP",
      "destino": "BCN",
      "fecha": "2027-01-31",
-     "salida": "17:50",
-     "llegada": "19:25",
+     "salida": "12:15",
+     "llegada": "13:55",
      "precio": 82.0,
      "fuente": "Google Flights",
      "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-31%20solo%20ida"
-    }
-   ]
-  },
-  {
-   "origen": "AGP",
-   "destino": "BCN",
-   "fechaIda": "2027-01-22",
-   "fechaVuelta": "2027-01-24",
-   "total": 157.0,
-   "ida": {
-    "aerolinea": "Vueling",
-    "vuelo": "VY1557",
-    "origen": "AGP",
-    "destino": "BCN",
-    "fecha": "2027-01-22",
-    "salida": "17:50",
-    "llegada": "19:25",
-    "precio": 104.0,
-    "fuente": "Google Flights",
-    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-22%20solo%20ida"
-   },
-   "vuelta": {
-    "aerolinea": "Vueling",
-    "vuelo": "VY1548",
-    "origen": "BCN",
-    "destino": "AGP",
-    "fecha": "2027-01-24",
-    "salida": "10:05",
-    "llegada": "11:45",
-    "precio": 53.0,
-    "fuente": "Google Flights",
-    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-24%20solo%20ida"
-   },
-   "alternativasIda": [],
-   "alternativasVuelta": [
-    {
-     "aerolinea": "Ryanair",
-     "vuelo": "FR483",
-     "origen": "BCN",
-     "destino": "AGP",
-     "fecha": "2027-01-24",
-     "salida": "09:55",
-     "llegada": "11:40",
-     "precio": 56.75,
-     "fuente": "ryanair.com",
-     "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-24&isReturn=false&originIata=BCN&destinationIata=AGP"
-    },
-    {
-     "aerolinea": "Vueling",
-     "vuelo": "VY1546",
-     "origen": "BCN",
-     "destino": "AGP",
-     "fecha": "2027-01-24",
-     "salida": "12:50",
-     "llegada": "14:30",
-     "precio": 57.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-24%20solo%20ida"
-    },
-    {
-     "aerolinea": "Vueling",
-     "vuelo": "VY1558",
-     "origen": "BCN",
-     "destino": "AGP",
-     "fecha": "2027-01-24",
-     "salida": "16:25",
-     "llegada": "18:05",
-     "precio": 77.0,
-     "fuente": "Google Flights",
-     "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-01-24%20solo%20ida"
     }
    ]
   },
@@ -2264,7 +2264,7 @@
    "fecha": "2027-01-03",
    "salida": "21:20",
    "llegada": "23:05",
-   "precio": 56.75,
+   "precio": 43.55,
    "fuente": "ryanair.com",
    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-03&isReturn=false&originIata=BCN&destinationIata=AGP"
   },
@@ -2794,7 +2794,7 @@
    "fecha": "2027-01-24",
    "salida": "09:55",
    "llegada": "11:40",
-   "precio": 56.75,
+   "precio": 50.15,
    "fuente": "ryanair.com",
    "enlace": "https://www.ryanair.com/es/es/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-24&isReturn=false&originIata=BCN&destinationIata=AGP"
   },
@@ -2920,6 +2920,18 @@
   },
   {
    "aerolinea": "Vueling",
+   "vuelo": "VY1549",
+   "origen": "AGP",
+   "destino": "BCN",
+   "fecha": "2027-01-31",
+   "salida": "12:15",
+   "llegada": "13:55",
+   "precio": 82.0,
+   "fuente": "Google Flights",
+   "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-31%20solo%20ida"
+  },
+  {
+   "aerolinea": "Vueling",
    "vuelo": "VY1557",
    "origen": "AGP",
    "destino": "BCN",
@@ -2927,18 +2939,6 @@
    "salida": "17:50",
    "llegada": "19:25",
    "precio": 82.0,
-   "fuente": "Google Flights",
-   "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-31%20solo%20ida"
-  },
-  {
-   "aerolinea": "Vueling",
-   "vuelo": "VY1549",
-   "origen": "AGP",
-   "destino": "BCN",
-   "fecha": "2027-01-31",
-   "salida": "12:15",
-   "llegada": "13:55",
-   "precio": 89.0,
    "fuente": "Google Flights",
    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20AGP%20a%20BCN%20el%202027-01-31%20solo%20ida"
   },
@@ -3178,7 +3178,7 @@
    "fecha": "2027-02-07",
    "salida": "09:00",
    "llegada": "10:40",
-   "precio": 33.0,
+   "precio": 29.0,
    "fuente": "Google Flights",
    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-02-07%20solo%20ida"
   },
@@ -3718,7 +3718,7 @@
    "fecha": "2027-02-26",
    "salida": "18:05",
    "llegada": "19:45",
-   "precio": 128.0,
+   "precio": 119.0,
    "fuente": "Google Flights",
    "enlace": "https://www.google.com/travel/flights?hl=es&curr=EUR&q=vuelos%20de%20BCN%20a%20AGP%20el%202027-02-26%20solo%20ida"
   },
